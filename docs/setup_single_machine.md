@@ -42,12 +42,7 @@ echo "$USER - memlock unlimited" | sudo tee /etc/security/limits.d/99-npu-memloc
 
 Both take effect in new login sessions only: log out and back in (or open a new SSH session).
 
-```bash
-d=/lib/firmware/updates/amdnpu/17f0_11
-sudo mkdir -p $d
-sudo curl -fLo $d/npu_7.sbin https://gitlab.com/kernel-firmware/linux-firmware/-/raw/main/amdnpu/17f0_11/npu.sbin.1.1.2.65
-sudo reboot   # or, with nothing using the NPU: sudo modprobe -r amdxdna && sudo modprobe amdxdna
-```
+Check the NPU firmware version with `cat /sys/bus/pci/drivers/amdxdna/*/fw_version`. If it is older than 1.1, update it as described in [FastFlowLM on Linux](https://lemonade-server.ai/flm_npu_linux.html).
 
 After `setup`, `inference/FastFlowLM/src/build/flm validate` must report no errors.
 
