@@ -266,8 +266,7 @@ def get_embeddings_model(config_name: Literal["safety_agent"]) -> OpenAIEmbeddin
     # ChatOpenAI does not initialize without an API key, and openai>=3 refuses an empty one.
     openai_api_key = os.getenv("OPENAI_API_KEY") or "xxx"
     if config_name == "safety_agent":
-        # WARN: DO NOT set the `check_embedding_ctx_length` flag to True, as this will enable
-        # document tokenization before they are sent to llama.cpp, resulting in broken embeddings!
+        # Keep check_embedding_ctx_length=False: llama.cpp receives the raw text and tokenizes it.
         return OpenAIEmbeddings(
             model=config.safety_agent.embeddings.model,
             base_url=config.safety_agent.embeddings.base_url,

@@ -86,10 +86,7 @@ On **simulation machine** set up the simulation for nav2 and moveit testing
 > if not just skip this, the ros2 stack does not consume much more then idle, either way.
 
 > [!WARNING]
-> With current binaries only 1 running stack can be tested at once (either `nav2`
-> or `moveit`). It's due to conflicting topics. Workarounds are possible but has
-> been skipped, since common simulation is planned.
-> Second package will be idle in both cases.
+> Run one stack at a time, either `nav2` or `moveit`; they share topic names.
 
 1. Start Simulation
 
@@ -153,7 +150,7 @@ On **simulation machine** set up the simulation for nav2 and moveit testing
 
 > [!WARNING]
 > When you rerun script, it will automatically kill previously spawned llama processes with `pkill -9 "ollama"`.
-> ROS 2 nodes tend to not shutdown politely, in such case nav2 and moveit won't work properly.
+> If nav2 or moveit misbehave after a rerun, stop the leftover ROS 2 nodes first.
 >
 > check with:
 >

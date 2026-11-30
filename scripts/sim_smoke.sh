@@ -23,20 +23,19 @@ set -uo pipefail
 # shared CI runner can't cause a false pass.
 export ROS_LOCALHOST_ONLY=1
 
-LAUNCHER="${DEMO_ROOT:-$PWD}/sim/build/linux/bin/profile/MobileManipulatorDemo.GameLauncher"
+DEMO_ROOT="${DEMO_ROOT:-$PWD}"
+LAUNCHER="$DEMO_ROOT/sim/build/linux/bin/profile/MobileManipulatorDemo.GameLauncher"
 TIMEOUT="${SIM_SMOKE_TIMEOUT:-90}"      # boot + first message; rhi=null is faster than Vulkan
 TOPIC="${SIM_SMOKE_TOPIC:-/clock}"
-# Type must be explicit: with no publisher up yet, `ros2 topic echo` can't infer
-# the type from the graph and bails instantly instead of waiting.
+# Explicit type, so `ros2 topic echo` waits for the sim's publisher to come up.
 TYPE="${SIM_SMOKE_TYPE:-rosgraph_msgs/msg/Clock}"
 LOG="$(mktemp)"
 
 [ -x "$LAUNCHER" ] || { echo "[FAIL] launcher not built: $LAUNCHER"; exit 1; }
 
-# GameLauncher ignores SIGINT (won't stop on Ctrl+C), so hard-kill on exit.
-# Kill the captured PID, plus a pkill by full command line as a fallback (the
-# comm name isn't reliably set during early boot). pkill -f is safe: this shell's
-# own argv is just "bash scripts/sim_smoke.sh", so it can't match itself.
+# Stop the GameLauncher with SIGKILL on exit: the captured PID, plus a pkill by
+# full command line as a fallback during early boot. pkill -f does not match this
+# shell ("bash scripts/sim_smoke.sh").
 LAUNCHER_PID=""
 cleanup() {
   [ -n "$LAUNCHER_PID" ] && kill -9 "$LAUNCHER_PID" 2>/dev/null
@@ -45,7 +44,7 @@ cleanup() {
 trap cleanup EXIT
 
 echo "[smoke] launching sim headless (--rhi=null)"
-env -u DISPLAY "$LAUNCHER" -bg_ConnectToAssetProcessor=0 --rhi=null >"$LOG" 2>&1 &
+env -u DISPLAY bash "$DEMO_ROOT/scripts/o3de_exec.sh" "$LAUNCHER" -bg_ConnectToAssetProcessor=0 --rhi=null >"$LOG" 2>&1 &
 LAUNCHER_PID=$!
 
 # /clock is published BEST_EFFORT; a default (reliable) subscriber gets nothing.
