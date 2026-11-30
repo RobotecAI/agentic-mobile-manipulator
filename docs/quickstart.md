@@ -31,7 +31,7 @@ export COMPOSE_FILE=docker/compose.yaml WITH_NPU=0 AMM_CONFIG=../gpu_config.toml
 - [Docker Engine](https://docs.docker.com/engine/install/) + [ROCm Docker prerequisites](https://rocm.docs.amd.com/projects/install-on-linux/en/latest/how-to/docker.html#prerequisites).
 - A running X server (the O3DE simulation and HMI open windows on your display).
 - **Disk & network**: ~60 GB free for the image (the prebuilt image is a ~18 GB compressed pull), plus ~27 GB under `models/` for the weights. On a slow connection the first pull + model download takes a while.
-- **GPU + NPU only**: the host's `amdxdna` driver (`ls /dev/accel/accel0`) and NPU firmware 1.1 or newer. Ubuntu 24.04 ships 1.0.0.166; install the newer one as in [NPU prerequisites](setup_single_machine.md#npu-prerequisites-single-pc-gpu-and-npu-only) (only the firmware part: the XRT build packages are inside the image).
+- **GPU + NPU only**: see [NPU prerequisites](setup_single_machine.md#npu-prerequisites-single-pc-gpu-and-npu-only).
 
 ## 1. Clone the repository
 
@@ -140,6 +140,6 @@ for details, including the required OpenAI model access.
 ## Troubleshooting
 
 - **O3DE doesn't start / no windows appear**: ensure you ran `xhost +local:root` and that `DISPLAY` is set (`echo $DISPLAY`). Verify your AMD GPU drivers + ROCm container prerequisites are installed.
-- **NPU errors / FastFlowLM fails to start**: confirm `/dev/accel/accel0` exists on the host, the NPU firmware is 1.1 or newer (on firmware 1.0 every request fails with `ERT_CMD_STATE_ABORT`), the image was built with `WITH_NPU=1`, and you set the GPU + NPU variant (`COMPOSE_FILE` with `docker/compose.npu.yaml`, which passes the NPU device and the memlock ulimit, and `AMM_CONFIG=../config.toml`).
+- **NPU errors / FastFlowLM fails to start**: confirm `/dev/accel/accel0` exists on the host, the NPU firmware is 1.1 or newer (`ERT_CMD_STATE_ABORT` errors point to older firmware), the image was built with `WITH_NPU=1`, and you set the GPU + NPU variant (`COMPOSE_FILE` with `docker/compose.npu.yaml`, which passes the NPU device and the memlock ulimit, and `AMM_CONFIG=../config.toml`).
 - **Inference health check fails**: make sure step 3 ran with the same `AMM_CONFIG` you run with, so `models/` (and, for the NPU, the `flm-models` volume) holds the weights the mounted config references.
 - **GPU access / slow or crashing sim**: check your GPU drivers and the [ROCm Docker docs](https://rocm.docs.amd.com/projects/install-on-linux/en/latest/how-to/docker.html).

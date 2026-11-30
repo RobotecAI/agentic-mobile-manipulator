@@ -52,8 +52,7 @@ vcstool = "*"
 setuptools = ">=82"
 c-compiler = "*"
 cxx-compiler = "*"
-# cxx-compiler 2.x no longer brings the unprefixed binutils (ar, ld, ranlib) or sets
-# AR; CMake then needs a system `ar`, which the Ubuntu base image does not have.
+# Unprefixed binutils (ar, ld, ranlib) for CMake.
 binutils = "*"
 pkg-config = "*"
 qt-main = "*"
@@ -137,8 +136,8 @@ description = "Launch safety agent (with RAG)"
 
 [feature.sim.dependencies]
 git-lfs = "*"
-# O3DE 26.05 builds with clang only (its GCC config is broken); the pixi env also
-# provides the system libraries the SDK .deb declares, so no apt packages are needed.
+# O3DE 26.05 is built with clang 18. The pixi env also provides the system
+# libraries the SDK .deb declares, so no apt packages are needed.
 cmake = ">=3.30"
 ninja = "*"
 clang = "18.*"
@@ -239,14 +238,10 @@ outputs = ["inference/llama.cpp/CMakeLists.txt", "inference/FastFlowLM/src/CMake
 description = "Check out the pinned llama.cpp + FastFlowLM submodules, shallow (required for local inference)"
 
 [feature.local-inference.tasks.build-llama]
-# GGML_CCACHE=OFF: the conda env's ccache links against a libfmt ABI it doesn't
-# ship (wants libfmt.so.9, env has .so.12), so leaving ccache on breaks every
-# compile with Error 127. The build doesn't need ccache.
-# Server-only minimal build without the embedded webui (the server API doesn't
-# need it): LLAMA_BUILD_UI=OFF skips its npm/PWA build and LLAMA_USE_PREBUILT_UI=OFF
-# skips downloading it from Hugging Face, which fails for the shallow submodule
-# (it fetches the "latest" UI, which this llama.cpp rejects). Tests/examples off
-# too. The --target llama-server then builds only that binary + its deps.
+# Server-only minimal build: no ccache, no embedded webui (the server API doesn't
+# need it; LLAMA_BUILD_UI=OFF and LLAMA_USE_PREBUILT_UI=OFF skip building and
+# downloading it), no tests or examples. --target llama-server builds only that
+# binary and its deps.
 cmd = """
 cmake -B build -DGGML_VULKAN=1 -DGGML_CCACHE=OFF \
   -DLLAMA_BUILD_UI=OFF -DLLAMA_USE_PREBUILT_UI=OFF -DLLAMA_BUILD_TESTS=OFF -DLLAMA_BUILD_EXAMPLES=OFF &&

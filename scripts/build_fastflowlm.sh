@@ -22,19 +22,15 @@ fi
 
 cd "$SRC"
 
-# Build flm with the SYSTEM compiler, not pixi's conda toolchain. flm is a
-# standalone binary (run directly, never linked into the RoboStack) that links
-# the host's XRT + NPU libs built against the system glibc; the conda compiler's
-# older glibc sysroot can't link them (undefined __libc_csu_init/fini at link).
-# System gcc also finds the apt-installed XRT headers under /usr natively, so no
-# XRT path overrides are needed. Override FLM_CC/FLM_CXX for a different compiler.
+# Build flm with the system compiler. flm is a standalone binary that links the
+# host's XRT + NPU libs, so it is built against the system glibc and finds the
+# XRT headers under /usr. Override FLM_CC/FLM_CXX for a different compiler.
 FLM_CC="${FLM_CC:-/usr/bin/gcc}"
 FLM_CXX="${FLM_CXX:-/usr/bin/g++}"
 [ -f /usr/include/xrt/xrt_bo.h ] || { echo "error: XRT dev headers missing — install libxrt-dev." >&2; exit 1; }
 
-# System gcc finds `ld` through PATH, and the pixi env's binutils puts conda's ld
-# first; it then resolves the system libav* dependencies against conda libraries
-# and fails to link. -B/usr/bin/ makes gcc use the system linker.
+# -B/usr/bin/: link with the system linker, so system libraries resolve against
+# each other.
 FLM_LDFLAGS="${FLM_LDFLAGS:--B/usr/bin/}"
 
 # Switching toolchains invalidates the CMake cache, so configure fresh.

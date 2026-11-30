@@ -70,9 +70,7 @@ services:
       - QT_X11_NO_MITSHM=1
       - OPENAI_API_KEY=${OPENAI_API_KEY:-}
       - ROS_DOMAIN_ID=${ROS_DOMAIN_ID:-42}
-      # Fast DDS over UDP only: its shared-memory transport would use root-owned segments
-      # that ROS 2 tools on the host (RViz, an HMI) cannot open, so they would see the
-      # demo's topics but get no data.
+      # Fast DDS over UDP, so ROS 2 tools on the host (RViz, an HMI) receive the demo's data.
       - FASTDDS_BUILTIN_TRANSPORTS=UDPv4
       # Hold demo.sh open as PID 1 so the detached tmux sessions outlive its launch.
       - AMM_KEEP_ALIVE=1
@@ -101,9 +99,7 @@ services:
       - QT_X11_NO_MITSHM=1
       - OPENAI_API_KEY=${OPENAI_API_KEY:-}
       - ROS_DOMAIN_ID=${ROS_DOMAIN_ID:-42}
-      # Fast DDS over UDP only: its shared-memory transport would use root-owned segments
-      # that ROS 2 tools on the host (RViz, an HMI) cannot open, so they would see the
-      # demo's topics but get no data.
+      # Fast DDS over UDP, so ROS 2 tools on the host (RViz, an HMI) receive the demo's data.
       - FASTDDS_BUILTIN_TRANSPORTS=UDPv4
       - FLM_MODEL_PATH=/root/flm-models
     volumes:

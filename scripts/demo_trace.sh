@@ -45,7 +45,7 @@ export AMM_TRACE_DIR="$TRACE_DIR"
 cleanup() {
     warn "Tearing down..."
     bash "$DEMO_ROOT/scripts/kill_sessions.sh" || true
-    # O3DE GameLauncher ignores SIGINT and can outlive its tmux session.
+    # The GameLauncher is stopped with SIGKILL, separately from its tmux session.
     pkill -9 -f 'MobileManipulatorDemo.GameLauncher' 2>/dev/null || true
 }
 trap 'echo; warn "Interrupted"; cleanup; exit 1' INT TERM

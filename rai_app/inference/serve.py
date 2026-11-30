@@ -192,10 +192,8 @@ def build_command(name: str, ep: dict, root: str) -> list[str]:
                 f"endpoint '{name}': FastFlowLM not built at "
                 f"inference/FastFlowLM/src/build/flm — run 'pixi run build-fastflowlm'"
             )
-        # flm's --host wants a numeric IP: "localhost" fails with
-        # "Invalid argument [system:22]". llama.cpp accepts "localhost", so the
-        # SSOT keeps it; only flm needs the translation. Clients still reach it
-        # via localhost (resolves to 127.0.0.1).
+        # flm's --host takes a numeric IP, so "localhost" from the config becomes
+        # 127.0.0.1. Clients still reach it via localhost.
         flm_host = "127.0.0.1" if str(host) == "localhost" else str(host)
         return [
             flm,
