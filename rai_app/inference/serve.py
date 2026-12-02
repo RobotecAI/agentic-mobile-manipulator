@@ -134,10 +134,7 @@ def llama_server_bin(root: str) -> str:
 
 
 def flm_bin(root: str) -> str | None:
-    """The repo-built binary, or None if it hasn't been built. We deliberately do
-    NOT fall back to a `flm` on PATH: a global /usr/local/bin flm may be an older
-    release with no response_format support, so a PATH fallback could silently serve
-    the wrong binary. Local or nothing."""
+    """Path to the repo-built flm, the only one we use. None if not built yet."""
     repo_flm = os.path.join(root, "inference", "FastFlowLM", "src", "build", "flm")
     return repo_flm if os.path.exists(repo_flm) else None
 
