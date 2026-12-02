@@ -17,7 +17,6 @@ Third-party components keep their own licenses.
 - ros2_ws/src/robotec_kairos_ur10 was generated with the MoveIt Setup Assistant. Its package.xml declares BSD-3-Clause.
 - ros2_ws/src/demo_msgs/test/test_copyright.py, test_flake8.py and test_pep257.py come from the ament package template.
   Copyright 2015, 2017 Open Source Robotics Foundation, Inc. License: Apache-2.0.
-- monitoring/manipulator.launch.py: Copyright (C) 2024 Robotec.AI. License: Apache-2.0.
 
 
 2. Third-party assets in this repository
