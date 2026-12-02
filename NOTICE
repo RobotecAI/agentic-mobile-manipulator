@@ -79,12 +79,9 @@ Third-party items in these gems keep their own licenses. The NOTICE file of each
 
 - llama.cpp (https://github.com/ggml-org/llama.cpp). Copyright (c) 2023-2026 The ggml authors.
   License: MIT. Bundled third-party code is listed in inference/llama.cpp/licenses.
-  rai_app/initialization/json_schema_to_grammar.py is copied from llama.cpp
-  (examples/json_schema_to_grammar.py, commit ae9afff8), same license.
-- FastFlowLM (https://github.com/FastFlowLM/FastFlowLM), used through the RobotecAI fork
-  (https://github.com/RobotecAI/FastFlowLM), which adds GBNF grammar-constrained sampling.
+- FastFlowLM (https://github.com/ROCm/FastFlowLM).
   The code is licensed under the MIT License (LICENSE_RUNTIME.txt). The NPU kernel binaries are under their own
-  terms (TERMS.md in the fork). They are fetched only when FastFlowLM is built locally
+  terms (LICENSE_BINARY.txt); bundled third-party code is listed in THIRD_PARTY_NOTICES.txt. They are fetched only when FastFlowLM is built locally
   (pixi run build-fastflowlm) and are not part of the published Docker images, which are GPU-only.
 
 

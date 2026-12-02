@@ -141,5 +141,11 @@ for details, including the required OpenAI model access.
 
 - **O3DE doesn't start / no windows appear**: ensure you ran `xhost +local:root` and that `DISPLAY` is set (`echo $DISPLAY`). Verify your AMD GPU drivers + ROCm container prerequisites are installed.
 - **NPU errors / FastFlowLM fails to start**: confirm `/dev/accel/accel0` exists on the host, the NPU firmware is 1.1 or newer (`ERT_CMD_STATE_ABORT` errors point to older firmware), the image was built with `WITH_NPU=1`, and you set the GPU + NPU variant (`COMPOSE_FILE` with `docker/compose.npu.yaml`, which passes the NPU device and the memlock ulimit, and `AMM_CONFIG=../config.toml`).
+- **Machine freezes or crashes while running on the NPU and GPU together**: set the GPU to the `profile_peak` performance level, then start again. The setting resets on reboot.
+
+  ```bash
+  echo profile_peak | sudo tee /sys/class/drm/card1/device/power_dpm_force_performance_level
+  ```
+
 - **Inference health check fails**: make sure step 3 ran with the same `AMM_CONFIG` you run with, so `models/` (and, for the NPU, the `flm-models` volume) holds the weights the mounted config references.
 - **GPU access / slow or crashing sim**: check your GPU drivers and the [ROCm Docker docs](https://rocm.docs.amd.com/projects/install-on-linux/en/latest/how-to/docker.html).
