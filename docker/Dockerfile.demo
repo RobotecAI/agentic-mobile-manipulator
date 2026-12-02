@@ -38,7 +38,7 @@ RUN if [ "$WITH_NPU" = "1" ]; then \
      && apt-get clean && rm -rf /var/lib/apt/lists/* ; \
     fi
 
-# Python agent app + inference SSOT + RAG corpus + monitoring. Refresh pixi
+# Python agent app + inference SSOT + RAG corpus. Refresh pixi
 # manifests and scripts/ too so this layer's `pixi run` tasks (e.g. the renamed
 # init-submodules) and runtime helpers (demo.sh, ...) match this checkout rather
 # than the snapshot baked into the o3de base.
@@ -48,7 +48,6 @@ COPY config.toml gpu_config.toml ./
 COPY .gitmodules ./
 COPY rai_app/ rai_app/
 COPY regulations_db/ regulations_db/
-COPY monitoring/ monitoring/
 COPY scripts/ scripts/
 RUN pixi run sync
 
