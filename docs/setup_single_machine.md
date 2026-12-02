@@ -100,9 +100,9 @@ endpoints by name. `pixi run inference` launches them all. See
 ##### NPU backend (AMD Ryzen™ AI)
 
 The `single-pc-gpu-and-npu` setup above builds FastFlowLM (step 8), so NPU
-endpoints are served without extra configuration. The [RobotecAI/FastFlowLM](https://github.com/RobotecAI/FastFlowLM)
-fork (pinned as a submodule) includes GBNF grammar-constrained sampling, so the
-NPU path can produce the structured/JSON output the agents rely on. Which
+endpoints are served without extra configuration. [ROCm/FastFlowLM](https://github.com/ROCm/FastFlowLM)
+(pinned as a submodule) supports `response_format` JSON schemas, so the agents get
+structured output on the NPU through LangChain's `with_structured_output`. Which
 endpoints run on the NPU is driven by `backend = "npu"` entries in `config.toml`
 — the NPU VLM endpoint serves a FastFlowLM vision tag (default `gemma3:4b`); see
 `[endpoints.vlm_safety]`.

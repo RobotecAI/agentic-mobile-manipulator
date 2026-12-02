@@ -11,7 +11,7 @@ ENV DEMO_ROOT=/root/MobileManipulatorDemo
 
 # Build target. WITH_NPU=0 (default) is GPU-only: llama.cpp (Vulkan) serves every
 # endpoint, vlm_safety included, and the image contains no FastFlowLM. This is
-# what gets published. WITH_NPU=1 builds the RobotecAI/FastFlowLM fork for the
+# what gets published. WITH_NPU=1 builds FastFlowLM (ROCm/FastFlowLM) for the
 # NPU endpoints, for local images.
 ARG WITH_NPU=0
 
