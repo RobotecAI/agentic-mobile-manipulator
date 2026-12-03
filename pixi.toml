@@ -290,7 +290,7 @@ description = "Serve the safety agent's VLM from config.toml (npu/FastFlowLM)"
 
 [feature.local-inference.tasks.serve-vlm-inspection]
 cmd = "python -m rai_app.inference.serve --only vlm_inspection"
-description = "Serve the inspection agent's VLM from config.toml (gpu/llama.cpp, LFM2-VL)"
+description = "Serve the inspection agent's VLM from config.toml (gpu/llama.cpp, Qwen3-VL-4B)"
 
 [feature.local-inference.tasks.serve-embedding]
 cmd = "python -m rai_app.inference.serve --only embeddings"

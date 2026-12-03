@@ -57,10 +57,9 @@ backend, and from which weights. The endpoints it defines today:
 | Model name           | Type      | Backend          | Source                                           |
 | -------------------- | --------- | ---------------- | ------------------------------------------------ |
 | Qwen3.6-35B-A3B      | LLM       | GPU (llama.cpp)  | https://huggingface.co/Qwen/Qwen3.6-35B-A3B      |
-| LFM2-VL-3B           | VLM       | GPU (llama.cpp)  | https://huggingface.co/LiquidAI/LFM2-VL-3B-GGUF  |
+| Qwen3-VL-4B-Instruct | VLM       | GPU (llama.cpp)  | https://huggingface.co/Qwen/Qwen3-VL-4B-Instruct |
 | gemma3:4b            | VLM       | NPU (FastFlowLM) | https://huggingface.co/google/gemma-3-4b-it      |
 | Qwen3-Embedding-0.6B | Embedding | GPU (llama.cpp)  | https://huggingface.co/Qwen/Qwen3-Embedding-0.6B |
 | Qwen3-Reranker-0.6B  | Reranker  | GPU (llama.cpp)  | https://huggingface.co/Qwen/Qwen3-Reranker-0.6B  |
 
-LFM2-VL-3B serves the inspection, general, megamind, and condition agents; gemma3:4b
-serves the safety agent on the NPU.
+Qwen3.6-35B-A3B is the LLM for the megamind and general agents. Qwen3-VL-4B-Instruct serves the inspection and condition agents and megamind's image description tool; gemma3:4b serves the safety agent on the NPU.

@@ -41,7 +41,7 @@ class SafetySummaryNode(Node):
     def __init__(
         self,
         violations_file: str = "safety_violations.json",
-        llm_model: str = "LFM2-VL-3B-preview-251009-0235-2258",
+        llm_model: str = "qwen3-vl-4b-instruct",
         llm_base_url: str = "http://localhost:8084",
         reload_interval: float = 2.0,
     ):
@@ -202,7 +202,7 @@ def main():
     parser.add_argument(
         "--llm-model",
         type=str,
-        default="LFM2-VL-3B-preview-251009-0235-2258",
+        default="qwen3-vl-4b-instruct",
         help="Language model identifier for summary generation",
     )
     parser.add_argument(

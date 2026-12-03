@@ -7,7 +7,7 @@ Run the full **Mobile Manipulator Demo** (simulation, ROS 2 stack, local inferen
 |                | GPU + NPU (default)                                         | GPU only                           |
 | -------------- | ----------------------------------------------------------- | ---------------------------------- |
 | Hardware       | AMD GPU + AMD Ryzen™ AI NPU (e.g. Ryzen AI Max, Strix Halo) | Any supported AMD GPU              |
-| Safety VLM     | `gemma3:4b` on the NPU (FastFlowLM)                         | LFM2-VL on the GPU (llama.cpp)     |
+| Safety VLM     | `gemma3:4b` on the NPU (FastFlowLM)                         | Qwen3-VL-4B on the GPU (llama.cpp) |
 | Image          | Built locally with `WITH_NPU=1`                             | Prebuilt (`pull`) or built locally |
 | Mounted config | `config.toml`                                               | `gpu_config.toml`                  |
 
