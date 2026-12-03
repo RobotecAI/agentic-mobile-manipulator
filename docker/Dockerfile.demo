@@ -10,9 +10,8 @@ WORKDIR /root/MobileManipulatorDemo
 ENV DEMO_ROOT=/root/MobileManipulatorDemo
 
 # Build target. WITH_NPU=0 (default) is GPU-only: llama.cpp (Vulkan) serves every
-# endpoint, vlm_safety included, and the image contains no FastFlowLM. This is
-# what gets published. WITH_NPU=1 builds FastFlowLM (ROCm/FastFlowLM) for the
-# NPU endpoints, for local images.
+# endpoint, vlm_safety included, and FastFlowLM is not built. WITH_NPU=1 builds
+# FastFlowLM (ROCm/FastFlowLM) for the NPU endpoints.
 ARG WITH_NPU=0
 
 # tmux is always required: demo.sh runs each component in its own tmux session.

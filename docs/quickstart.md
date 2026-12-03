@@ -8,10 +8,10 @@ Run the full **Mobile Manipulator Demo** (simulation, ROS 2 stack, local inferen
 | -------------- | ----------------------------------------------------------- | ---------------------------------- |
 | Hardware       | AMD GPU + AMD Ryzen™ AI NPU (e.g. Ryzen AI Max, Strix Halo) | Any supported AMD GPU              |
 | Safety VLM     | `gemma3:4b` on the NPU (FastFlowLM)                         | Qwen3-VL-4B on the GPU (llama.cpp) |
-| Image          | Built locally with `WITH_NPU=1`                             | Prebuilt (`pull`) or built locally |
+| Image          | Built locally with `WITH_NPU=1`                             | Built locally with `WITH_NPU=0`    |
 | Mounted config | `config.toml`                                               | `gpu_config.toml`                  |
 
-The published image is GPU only: it does not ship FastFlowLM. A Ryzen AI machine can still run it, using only the GPU.
+A Ryzen AI machine can also run the GPU-only variant, using only the GPU.
 
 Set the variant once in your shell; every command below uses it:
 
@@ -30,7 +30,7 @@ export COMPOSE_FILE=docker/compose.yaml WITH_NPU=0 AMM_CONFIG=../gpu_config.toml
 - **AMD GPU** (ROCm/Vulkan).
 - [Docker Engine](https://docs.docker.com/engine/install/) + [ROCm Docker prerequisites](https://rocm.docs.amd.com/projects/install-on-linux/en/latest/how-to/docker.html#prerequisites).
 - A running X server (the O3DE simulation and HMI open windows on your display).
-- **Disk & network**: ~60 GB free for the image (the prebuilt image is a ~18 GB compressed pull), plus ~27 GB under `models/` for the weights. On a slow connection the first pull + model download takes a while.
+- **Disk & network**: ~60 GB free for the image, plus ~27 GB under `models/` for the weights. On a slow connection the first build + model download takes a while.
 - **GPU + NPU only**: see [NPU prerequisites](setup_single_machine.md#npu-prerequisites-single-pc-gpu-and-npu-only).
 
 ## 1. Clone the repository
@@ -40,21 +40,15 @@ git clone https://github.com/RobotecAI/agentic-mobile-manipulator.git
 cd agentic-mobile-manipulator
 ```
 
-## 2. Get the image
+## 2. Build the image
 
-**GPU + NPU: build locally.**
+Both variants are built locally:
 
 ```bash
 docker compose build
 ```
 
 This builds three cacheable layers: `…-ros2` (RoboStack ROS 2 + workspace), `…-o3de` (O3DE SDK + simulation) and `…demo` (Python agents, llama.cpp and, with `WITH_NPU=1`, FastFlowLM). The O3DE layer is large; later rebuilds reuse the cached bases.
-
-**GPU only: build the same way, or pull the prebuilt images.**
-
-```bash
-docker compose pull
-```
 
 ## 3. Download the model weights
 
@@ -76,7 +70,7 @@ docker compose up --no-build demo
 ```
 
 > [!IMPORTANT]
-> Always pass `--no-build`, whether you built or pulled the image. Without it, `up` rebuilds `ros2 → o3de → demo` first, and any repository change since your build (a commit, a `git pull`) turns that into a long rebuild.
+> Always pass `--no-build`. Without it, `up` rebuilds `ros2 → o3de → demo` first, and any repository change since your build (a commit, a `git pull`) turns that into a long rebuild.
 
 ## What to expect
 

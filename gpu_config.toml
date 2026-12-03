@@ -32,7 +32,7 @@ model_url  = "https://huggingface.co/unsloth/Qwen3.6-35B-A3B-GGUF/resolve/main/Q
 extra_args = ["--no-prefill-assistant", "--chat-template-kwargs", "{\"enable_thinking\": false}"]
 
 # safety agent VLM — Qwen3-VL-4B on llama.cpp (gpu). config.toml runs it on the NPU
-# (FastFlowLM); this GPU-only variant is what the published Docker image uses.
+# (FastFlowLM); this GPU-only variant is what the default Docker build (WITH_NPU=0) uses.
 [endpoints.vlm_safety]
 type        = "vlm"
 backend     = "gpu"

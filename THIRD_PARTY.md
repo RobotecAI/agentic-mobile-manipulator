@@ -1,6 +1,6 @@
 # Third-party software in the Docker images
 
-The published images (`robotecai/agentic-mobile-manipulator`, `-ros2`, `-o3de`) contain the
+The Docker images built from `docker/compose.yaml` (`robotecai/agentic-mobile-manipulator`, `-ros2`, `-o3de`) contain the
 pixi environments resolved in `pixi.lock`: **unmodified** binary packages from
 [conda-forge](https://conda-forge.org) and [RoboStack](https://robostack.github.io)
 (the `robostack-jazzy` channel). This project does not patch or rebuild any of them. Each
@@ -45,3 +45,5 @@ The source of every package is available from the channels it came from. The `re
 
 The inference engines built from the git submodules (llama.cpp, FastFlowLM) and the
 simulation assets are listed in [NOTICE](NOTICE).
+
+Source code offer for components of our former Docker images: <https://robotecai.github.io/source-offer/>
