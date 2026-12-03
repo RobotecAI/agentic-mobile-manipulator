@@ -79,8 +79,10 @@ This single command runs the full build pipeline in the correct order:
 | 9    | `setup`            | List the built runnables (GameLauncher, llama.cpp, FastFlowLM) |
 
 > Prefer a GPU-only machine (no AMD Ryzen AI NPU)? Use `pixi run -e single-pc-gpu setup`
-> instead — it skips step 8. You must also set `[endpoints.vlm_safety] backend = "gpu"`
-> in `config.toml`; otherwise inference routes that endpoint to the NPU.
+> instead — it skips step 8. You must also replace `config.toml` with the GPU-only config
+> (`cp gpu_config.toml config.toml`); otherwise inference routes the safety VLM to the NPU.
+> The agents always read `config.toml`, so copying it is required, not just pointing
+> `INFERENCE_CONFIG` at `gpu_config.toml`.
 
 #### Local Inference
 
@@ -109,9 +111,9 @@ endpoints run on the NPU is driven by `backend = "npu"` entries in `config.toml`
 
 Building FastFlowLM only needs the XRT/amdxdna dev headers, but **serving** on
 the NPU requires an AMD Ryzen AI processor with the `amdxdna` driver loaded. On an
-AMD machine without the NPU, use the GPU-only `single-pc-gpu` setup and switch
-`[endpoints.vlm_safety]` to `backend = "gpu"` in `config.toml`, so every endpoint
-runs on llama.cpp.
+AMD machine without the NPU, use the GPU-only `single-pc-gpu` setup and copy
+`gpu_config.toml` over `config.toml`, so every endpoint runs on llama.cpp. Changing
+only `backend` is not enough: the NPU entry has no GGUF weights to load.
 
 ---
 
@@ -185,8 +187,8 @@ Environment knobs:
 - `SKIP_SCENE=1`: skip scene population
 - `TRACE_DIR`: output directory (default: `runs/<timestamp>`)
 
-On a GPU-only box, use `-e single-pc-gpu` and set
-`[endpoints.vlm_safety] backend = "gpu"` in `config.toml` first (see above).
+On a GPU-only box, use `-e single-pc-gpu` and copy `gpu_config.toml` over
+`config.toml` first (see above).
 
 The conversation trace is written on any agent run (default-on, to `runs/<timestamp>/`);
 `demo-trace` just automates a single task plus teardown. Set `AMM_TRACE=0` to
