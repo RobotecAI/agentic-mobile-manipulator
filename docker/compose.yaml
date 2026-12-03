@@ -62,7 +62,7 @@ services:
       additional_contexts:
         base_image: service:o3de
       args:
-        # 0 = gpu-only (default, published); 1 = gpu-and-npu (local images).
+        # 0 = gpu-only (default); 1 = gpu-and-npu.
         WITH_NPU: ${WITH_NPU:-0}
     entrypoint: ["pixi", "run", "demo"]
     environment:

@@ -23,7 +23,7 @@ Third-party components keep their own licenses.
 
 project_gems/KairosPlus contains a model of the Robotnik RB-KAIROS+ mobile manipulator with a UR10 arm.
 The files below, in project_gems/KairosPlus/Assets/UrdfImporter/, are copied without changes.
-They are licensed under the BSD-3-Clause license (text in section 7).
+They are licensed under the BSD-3-Clause license (text in section 8).
 
 - From robotnik_description (https://github.com/RobotnikAutomation/robotnik_description),
   Copyright (c) 2025, Robotnik Automation S.L.:
@@ -81,8 +81,8 @@ Third-party items in these gems keep their own licenses. The NOTICE file of each
   License: MIT. Bundled third-party code is listed in inference/llama.cpp/licenses.
 - FastFlowLM (https://github.com/ROCm/FastFlowLM).
   The code is licensed under the MIT License (LICENSE_RUNTIME.txt). The NPU kernel binaries are under their own
-  terms (LICENSE_BINARY.txt); bundled third-party code is listed in THIRD_PARTY_NOTICES.txt. They are fetched only when FastFlowLM is built locally
-  (pixi run build-fastflowlm) and are not part of the published Docker images, which are GPU-only.
+  terms (LICENSE_BINARY.txt); bundled third-party code is listed in THIRD_PARTY_NOTICES.txt. FastFlowLM is built
+  only for the NPU (pixi run build-fastflowlm, or a Docker image built with WITH_NPU=1).
 
 
 5. Other dependencies that the build fetches
@@ -111,7 +111,12 @@ rai_app/warehouse_regulations_agent/regulations_db is built from OSHA regulation
 Product names and logos are the property of their owners.
 
 
-7. BSD-3-Clause license text
+7. Source code offer
+
+Source code offer for components of our former Docker images: https://robotecai.github.io/source-offer/
+
+
+8. BSD-3-Clause license text
 
 This text applies to the files in section 2, with the copyright lines given there.
 In the robotnik_sensors license, the third condition names "the Robotnik" in place of "the copyright holder".

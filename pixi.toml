@@ -40,7 +40,7 @@ ros-jazzy-nav2-bringup = "1.3.12.*"
 # ffmpeg arrives transitively (OpenCV, VTK, the Gazebo vendor packages). conda-forge
 # ships a GPL build (adds the x264/x265 encoders) and an LGPL build; nothing here
 # encodes video, so take the LGPL one: it keeps every decoder plus openh264 (BSD)
-# for H.264 encoding. The images are published, so this keeps GPL codecs out of them.
+# for H.264 encoding. This keeps GPL codecs out of the Docker images.
 ffmpeg = { version = "*", build = "lgpl*" }
 
 # ─── Build toolchain (for source packages remaining in ros2_ws/src) ──────────
