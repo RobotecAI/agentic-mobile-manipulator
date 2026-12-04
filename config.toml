@@ -26,7 +26,10 @@ port       = 8080
 model_path = "${DEMO_ROOT}/models/Qwen4-35B-A3B-UD-Q4_K_M-00001-of-00002.gguf"
 model_url  = "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/resolve/main/UD-Q4_K_M/Qwen4-35B-A3B-UD-Q4_K_M-00001-of-00002.gguf?download=true"
 # Thinking off: the agents run with llm_reasoning = false, and the chat template defaults to thinking.
-extra_args = ["--no-prefill-assistant", "--chat-template-kwargs", "{\"enable_thinking\": false}"]
+# -c: Qwen4 defaults to a 1M context (~26 GB of KV cache); 256k matches what Qwen3.6 used.
+# --lazy-mode on: keep the 11 GB per-layer embedding table on disk. "auto" turns lazy reads
+# off on iGPUs without mmap support (e.g. Strix Halo), which loads the whole table into RAM.
+extra_args = ["--no-prefill-assistant", "--reasoning", "off", "-c", "262144", "--lazy-mode", "on"]
 
 # safety agent VLM — FastFlowLM (npu)
 [endpoints.vlm_safety]
