@@ -56,7 +56,7 @@ backend, and from which weights. The endpoints it defines today:
 
 | Model name           | Type      | Backend          | Source                                           |
 | -------------------- | --------- | ---------------- | ------------------------------------------------ |
-| Qwen4-35B-A3B      | LLM       | GPU (llama.cpp)  | https://huggingface.co/Qwen/Qwen4-35B-A3B      |
+| Qwen4-35B-A3B        | LLM       | GPU (llama.cpp)  | https://huggingface.co/Qwen/Qwen4-35B-A3B        |
 | Qwen3-VL-4B-Instruct | VLM       | GPU (llama.cpp)  | https://huggingface.co/Qwen/Qwen3-VL-4B-Instruct |
 | gemma3:4b            | VLM       | NPU (FastFlowLM) | https://huggingface.co/google/gemma-3-4b-it      |
 | Qwen3-Embedding-0.6B | Embedding | GPU (llama.cpp)  | https://huggingface.co/Qwen/Qwen3-Embedding-0.6B |
