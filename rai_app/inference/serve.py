@@ -44,6 +44,7 @@ import argparse
 import concurrent.futures
 import json
 import os
+import re
 import shlex
 import shutil
 import signal
@@ -405,6 +406,20 @@ def _fetch(progress, label: str, dest: str, url: str) -> None:
                 progress.advance(task, len(chunk))
 
 
+_SPLIT = re.compile(r"-00001-of-(\d{5})\.gguf")
+
+
+def split_parts(url: str, dest: str) -> list[tuple[str, str]]:
+    """Expand a split gguf (point model_path/url at part 00001) into every part.
+    llama.cpp loads the rest from the same directory. Non-split: [(url, dest)]."""
+    m = _SPLIT.search(dest)
+    if not m:
+        return [(url, dest)]
+    n = int(m.group(1))
+    sub = lambda s, i: _SPLIT.sub(f"-{i:05d}-of-{n:05d}.gguf", s)  # noqa: E731
+    return [(sub(url, i), sub(dest, i)) for i in range(1, n + 1)]
+
+
 def cmd_download(endpoints: dict[str, dict], root: str) -> int:
     # Every gguf downloads at once, one live progress bar each; NPU models are
     # pulled with `flm pull` afterwards so its output doesn't mix with the bars.
@@ -439,12 +454,12 @@ def cmd_download(endpoints: dict[str, dict], root: str) -> int:
         for url, dest in targets:
             if not url or not dest:
                 continue
-            dest = _expand(dest, root)
-            if dest in queued:
-                continue
-            queued.add(dest)
-            os.makedirs(os.path.dirname(dest), exist_ok=True)
-            downloads.append((os.path.basename(dest), dest, url))
+            for url, dest in split_parts(url, _expand(dest, root)):
+                if dest in queued:
+                    continue
+                queued.add(dest)
+                os.makedirs(os.path.dirname(dest), exist_ok=True)
+                downloads.append((os.path.basename(dest), dest, url))
 
     rc = 0
     if downloads:
