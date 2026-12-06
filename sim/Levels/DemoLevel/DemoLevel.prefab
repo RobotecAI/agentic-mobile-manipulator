@@ -3,15 +3,6 @@
         "Id": "Entity_[1146574390643]",
         "Name": "Level",
         "Components": {
-            "AZ::Render::EditorDiffuseGlobalIlluminationComponent": {
-                "$type": "AZ::Render::EditorDiffuseGlobalIlluminationComponent",
-                "Id": 4725647296884590213,
-                "Controller": {
-                    "Configuration": {
-                        "QualityLevel": 2
-                    }
-                }
-            },
             "Component_[10641544592923449938]": {
                 "$type": "EditorInspectorComponent",
                 "Id": 10641544592923449938
